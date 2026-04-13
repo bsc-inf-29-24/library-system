@@ -1,33 +1,40 @@
-import { Controller, Get, Param } from '@nestjs/common';
-import { BooksService } from './books.service';
+import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common'; 
+import { BooksService } from './books.service'; 
+import { CreateBookDto } from './dto/create-book.dto'; 
+import { UpdateBookDto } from './dto/update-book.dto'; 
 
-@Controller('books')
-export class BooksController {
-    @Get()
-    getbooks(){
-        return [
-            {"id": 1,"title": "The Hobbit", "author": "J.R.R. Tolkien", "year": 1937},
-            {"id": 2,"title": "1984", "author": "George Orwell", "year": 1949},
-            {"id": 3,"title": "Harry Potter", "author": "J.K. Rowling", "year": 1997},
-            {"id": 4,"title": "The Alchemist", "author": "Paulo Coelho", "year": 1988}
-        ]
-    }
-   
+@Controller('books') 
+export class BooksController { 
+ constructor(private readonly booksService: BooksService) {} 
 
-    @Get('author/:author')
-    getBooksByAuthor(@Param('author')author: string){
-        return [
-            {"id": 1,"title": "The Hobbit", "author": "J.R.R. Tolkien", "year": 1937},
-            {"id": 2,"title": "1984", "author": "George Orwell", "year": 1949},
-            {"id": 3,"title": "Harry Potter", "author": "J.K. Rowling", "year": 1997},
-            {"id": 4,"title": "The Alchemist", "author": "Paulo Coelho", "year": 1988}
-        ];
-    }
-    
-     @Get(':id')
-    getBooksById(){
-        return [
-            { "id": 1, "title": "The Hobbit", "author": "J.R.R. Tolkien", "year": 1937}
-        ]
-    }
-}
+        // POST /books — create a new book 
+        @Post() 
+        create(@Body() createBookDto: CreateBookDto) { 
+        return this.booksService.create(createBookDto); 
+        } 
+
+          // GET /books — get all books 
+          @Get() 
+          findAll() { 
+          return this.booksService.findAll(); 
+          }
+
+            // GET /books/:id — get one book 
+            @Get(':id') 
+            findOne(@Param('id') id: string) { 
+            return this.booksService.findOne(+id); 
+            } 
+
+             // PATCH /books/:id — update a book 
+             @Patch(':id') 
+            update(@Param('id') id: string, @Body() updateBookDto: UpdateBookDto) { 
+            return this.booksService.update(+id, updateBookDto); 
+            } 
+
+            // DELETE /books/:id — delete a book 
+            @Delete(':id') 
+            remove(@Param('id') id: string) { 
+            return this.booksService.remove(+id); 
+            } 
+            
+} 
